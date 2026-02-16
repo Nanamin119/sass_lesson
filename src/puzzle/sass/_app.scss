@@ -1,0 +1,57 @@
+@use "variable" as v;
+@use "mixin" as m;
+
+.container {
+  width: 400px;
+}
+
+.header {
+  @include m.box-size(400px, 100px, v.$navy);
+  display: flex;
+  justify-content: flex-end;
+
+  &__nav {
+    background-color: v.$white;
+    margin: 20px 20px 0 0;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    height: fit-content;
+
+    @each $name, $color in zip(v.$classNames, v.$buttonColor) {
+      .box-#{$name} {
+        @include m.box-size(40px, 40px, $color);
+      }
+    }
+  }
+}
+
+.content-wrapper {
+  display: flex;
+}
+
+.sidebar {
+  @include m.box-size(150px, 250px, v.$green);
+}
+
+.main {
+  @include m.box-size(250px, 250px, v.$red);
+  padding: 40px 0 0 40px;
+  box-sizing: border-box;
+
+  @each $name, $color in zip(v.$classNames, v.$buttonColor) {
+    &__item.#{$name} {
+      @include m.main-inner-item($color);
+      margin-bottom: 20px;
+      
+      &::before {
+        content: "#{$name}(#{$color})";
+        display: block;
+      }
+    }
+  }
+}
+
+.footer {
+  @include m.box-size(400px, 100px, v.$brown);
+}
