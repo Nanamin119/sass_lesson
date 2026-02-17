@@ -1,0 +1,20 @@
+@use "variable" as v;
+
+@mixin box-size($w, $h, $bg) {
+  width: $w;
+  height: $h;
+  background-color: $bg;
+}
+
+@mixin main-inner-item($color) {
+  width: 140px;
+  height: 40px;
+  background-color: $color;
+  border: 5px solid v.$white;
+  box-sizing: border-box;
+  color: v.$white;
+  display: flex;
+  align-items: center;
+  padding-left: 5px;
+  font-size: 10px;
+}
